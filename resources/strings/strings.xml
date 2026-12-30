@@ -1,3 +1,70 @@
 <strings>
     <string id="AppName">YogiFace</string>
+
+    <!-- Phone settings -->
+    <string id="SecondCity">Second city</string>
+    <string id="London">London</string>
+    <string id="NewYork">New York</string>
+    <string id="India">India (shows Hindu date)</string>
+    <string id="Tokyo">Tokyo</string>
+    <string id="Utc">UTC</string>
+    <string id="Seconds">Seconds</string>
+    <string id="On">On</string>
+    <string id="Off">Off</string>
+
+    <string id="ColoursGroup">Colours</string>
+    <string id="ColoursAbout">Backgrounds, theme, time and date</string>
+    <string id="TopBackground">Top background</string>
+    <string id="MiddleBackground">Middle background</string>
+    <string id="BottomBackground">Bottom background</string>
+    <string id="ThemeColour">Theme colour</string>
+    <string id="TimeColour">Time colour</string>
+    <string id="DateColour">Date colour</string>
+    <string id="LightBlue">Light blue</string>
+    <string id="LightYellow">Light yellow</string>
+    <string id="LightGreen">Light green</string>
+    <string id="LightPink">Light pink</string>
+    <string id="Lavender">Lavender</string>
+    <string id="White">White</string>
+    <string id="SkyBlue">Sky blue</string>
+    <string id="Theme">Theme</string>
+    <string id="Blue">Blue</string>
+    <string id="Black">Black</string>
+    <string id="Green">Green</string>
+    <string id="Red">Red</string>
+    <string id="Purple">Purple</string>
+    <string id="Teal">Teal</string>
+    <string id="Brown">Brown</string>
+    <string id="Pink">Pink</string>
+
+    <string id="SpotsGroup">Information spots</string>
+    <string id="SpotsAbout">What each spot shows</string>
+    <string id="SpotColoursGroup">Spot colours</string>
+    <string id="SpotColoursAbout">Outline and label colour of each spot</string>
+    <string id="SpotTop">Top</string>
+    <string id="SpotUpper1">Upper 1</string>
+    <string id="SpotUpper2">Upper 2</string>
+    <string id="SpotUpper3">Upper 3</string>
+    <string id="SpotUpper4">Upper 4</string>
+    <string id="SpotBesideTime">Beside time</string>
+    <string id="SpotCircle">Circle</string>
+    <string id="SpotLowerLeft">Lower left</string>
+    <string id="SpotLowerRight">Lower right</string>
+    <string id="SpotBottom">Bottom</string>
+
+    <string id="None">None</string>
+    <string id="Battery">Battery</string>
+    <string id="Steps">Steps</string>
+    <string id="Calories">Calories</string>
+    <string id="HeartRate">Heart rate</string>
+    <string id="Altitude">Altitude</string>
+    <string id="Sunrise">Sunrise</string>
+    <string id="Sunset">Sunset</string>
+    <string id="Temperature">Temperature</string>
+    <string id="CityTime">Second city time</string>
+    <string id="Floors">Floors</string>
+    <string id="Distance">Distance</string>
+    <string id="BodyBattery">Body Battery</string>
+    <string id="Notifications">Notifications</string>
+    <string id="WindSpeed">Wind speed</string>
 </strings>

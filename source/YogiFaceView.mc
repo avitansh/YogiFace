@@ -127,6 +127,19 @@ class YogiFaceView extends WatchUi.WatchFace {
         drawInline(dc, CENTER, 23, type, color, 90);
     }
 
+    // Gauge along the screen edge, filling clockwise between two angles
+    private function drawEdgeArc(dc, from, to, type, color) {
+        var center = dc.getWidth() / 2;
+        var filled = ((from - to) * Data.progress(type)).toNumber();
+        dc.setPenWidth(px(5));
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(center, center, px(136), Graphics.ARC_CLOCKWISE, from, to);
+        if (filled > 0) {
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(center, center, px(136), Graphics.ARC_CLOCKWISE, from, from - filled);
+        }
+    }
+
     private function drawBoxed(dc, x, y, halfWidth, key) {
         var type = Config.get(key);
         if (type == 0) {
@@ -194,8 +207,11 @@ class YogiFaceView extends WatchUi.WatchFace {
 
     // Width of the picture shown in place of a label, or 0 for a text label
     private function iconWidth(type) {
-        if (type == 1) {
+        if (type == 1 || type == 6 || type == 7) {
             return px(24);
+        }
+        if (type == 14) {
+            return px(20);
         }
         return (type == 8 && Data.todayCondition() != null) ? px(15) : 0;
     }
@@ -206,9 +222,41 @@ class YogiFaceView extends WatchUi.WatchFace {
             dc.drawText(x, y, _tagFont, Data.tag(type), MIDDLE);
         } else if (type == 1) {
             drawBattery(dc, x, y);
-        } else {
+        } else if (type == 14) {
+            drawWind(dc, x, y);
+        } else if (type == 8) {
             drawWeatherIcon(dc, x, y, Data.todayCondition());
+        } else {
+            drawSunMove(dc, x, y, type == 6);
         }
+    }
+
+    // Half sun on the horizon with an arrow pointing up or down
+    private function drawSunMove(dc, x, y, rising) {
+        var horizon = y + px(5);
+        var arrowX = x + px(8);
+        var tip = rising ? y - px(6) : y + px(5);
+        var tail = rising ? y + px(5) : y - px(6);
+        var barb = rising ? tip + px(4) : tip - px(4);
+        dc.setPenWidth(2);
+        dc.drawLine(x - px(12), horizon, x + px(3), horizon);
+        dc.drawLine(arrowX, tail, arrowX, tip);
+        dc.drawLine(arrowX - px(4), barb, arrowX, tip);
+        dc.drawLine(arrowX + px(4), barb, arrowX, tip);
+        dc.setColor(0xFF5500, Graphics.COLOR_TRANSPARENT);
+        dc.setClip(x - px(12), y - px(8), px(16), px(12));
+        dc.fillCircle(x - px(4), horizon, px(6));
+        dc.clearClip();
+    }
+
+    private function drawWind(dc, x, y) {
+        dc.setPenWidth(2);
+        var upper = y - px(1);
+        var lower = y + px(3);
+        dc.drawLine(x - px(9), upper, x + px(1), upper);
+        dc.drawArc(x + px(1), upper - px(3), px(3), Graphics.ARC_COUNTER_CLOCKWISE, 270, 180);
+        dc.drawLine(x - px(6), lower, x + px(6), lower);
+        dc.drawArc(x + px(6), lower - px(3), px(3), Graphics.ARC_COUNTER_CLOCKWISE, 270, 180);
     }
 
     private function drawBattery(dc, x, y) {
@@ -269,6 +317,7 @@ class YogiFaceView extends WatchUi.WatchFace {
         var side = left + timeWidth + gap;
 
         if (boxed) {
+            drawEdgeArc(dc, 193, 167, Config.get("s7"), Config.colorOf("s7c"));
             drawStacked(dc, start + px(24), px(137), "s7");
         }
         dc.setColor(Config.colorOf("timeColor"), Graphics.COLOR_TRANSPARENT);
@@ -299,7 +348,7 @@ class YogiFaceView extends WatchUi.WatchFace {
         dc.drawText(left + tagWidth, px(y), font, value, LEFT);
     }
 
-    // Label over value in an outline, centred on a pixel position
+    // Label over value, centred on a pixel position
     private function drawStacked(dc, x, y, key) {
         var type = Config.get(key);
         if (type == 0) {
@@ -309,15 +358,34 @@ class YogiFaceView extends WatchUi.WatchFace {
         var color = Config.colorOf(key + "c");
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        drawOutline(dc, x, y, px(24), px(18));
-        drawTag(dc, x, y - px(9), type, color);
+        // The spot beside the time has an edge arc instead
+        var besideTime = key.equals("s7");
+        if (!besideTime) {
+            drawOutline(dc, x, y, px(24), px(18));
+        }
+        var valueY = y + px(8);
+        if (type == 9 && !System.getDeviceSettings().is24Hour) {
+            // Too narrow for AM/PM after the time
+            var split = value.length() - 2;
+            var half = value.substring(split, split + 2);
+            value = value.substring(0, split);
+            if (besideTime) {
+                valueY = y;
+                dc.drawText(x, y - px(16), _tagFont, Data.tag(type), MIDDLE);
+                dc.drawText(x, y + px(16), _tagFont, half, MIDDLE);
+            } else {
+                dc.drawText(x, y - px(9), _tagFont, Data.tag(type) + " " + half, MIDDLE);
+            }
+        } else {
+            drawTag(dc, x, y - px(9), type, color);
+        }
         var font = fitFont(dc, value, px(44));
-        // Built-in fonts are too tall to sit under the weather picture
-        if (type == 8 && !(Graphics has :getVectorFont)) {
+        // Built-in fonts are too tall to sit under the label
+        if (!(Graphics has :getVectorFont)) {
             font = _smallFont;
         }
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y + px(8), font, value, MIDDLE);
+        dc.drawText(x, valueY, font, value, MIDDLE);
     }
 
     private function drawCircleField(dc, x, y, key) {

@@ -1,0 +1,33 @@
+<properties>
+    <!-- Keys match Config in source/Settings.mc -->
+    <property id="topBg" type="number">4</property>
+    <property id="midBg" type="number">0</property>
+    <property id="botBg" type="number">6</property>
+    <property id="color" type="number">0</property>
+    <property id="timeColor" type="number">2</property>
+    <property id="dateColor" type="number">0</property>
+    <property id="city" type="number">2</property>
+    <property id="secs" type="number">0</property>
+
+    <property id="s0" type="number">1</property>
+    <property id="s1" type="number">6</property>
+    <property id="s2" type="number">7</property>
+    <property id="s3" type="number">8</property>
+    <property id="s4" type="number">2</property>
+    <property id="s5" type="number">3</property>
+    <property id="s6" type="number">5</property>
+    <property id="s7" type="number">9</property>
+    <property id="s8" type="number">14</property>
+    <property id="s9" type="number">4</property>
+
+    <property id="s0c" type="number">0</property>
+    <property id="s1c" type="number">0</property>
+    <property id="s2c" type="number">0</property>
+    <property id="s3c" type="number">0</property>
+    <property id="s4c" type="number">0</property>
+    <property id="s5c" type="number">0</property>
+    <property id="s6c" type="number">0</property>
+    <property id="s7c" type="number">0</property>
+    <property id="s8c" type="number">0</property>
+    <property id="s9c" type="number">0</property>
+</properties>

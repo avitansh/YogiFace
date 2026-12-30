@@ -24,17 +24,31 @@ module Config {
     const BACKGROUNDS = [0xAAFFFF, 0xFFFFAA, 0xAAFFAA, 0xFFAAFF, 0xAAAAFF, 0xFFFFFF,
         0x55AAFF];
     const CITIES = ["London", "New York", "India", "Tokyo", "UTC"];
-    const DEFAULTS = {"s0" => 1, "s1" => 6, "s2" => 7, "s3" => 8, "s4" => 2,
-        "s5" => 3, "s6" => 9, "s7" => 5, "s8" => 14, "s9" => 4,
-        "color" => 0, "timeColor" => 2, "city" => 2, "secs" => 0,
-        "topBg" => 4, "midBg" => 0, "botBg" => 6};
+    const GENERAL_KEYS = ["topBg", "midBg", "botBg", "color", "timeColor", "dateColor",
+        "city", "secs"];
 
+    // Shared by the phone and watch menus; defaults are in properties.xml
     function get(key) {
-        var value = Application.Storage.getValue(key);
-        if (value == null) {
-            value = DEFAULTS[key];
+        return Application.Properties.getValue(key);
+    }
+
+    // Version 1.0.0 kept watch choices in Storage, which the phone cannot see
+    function moveOldChoices() {
+        for (var i = 0; i < GENERAL_KEYS.size(); i++) {
+            moveOldChoice(GENERAL_KEYS[i]);
         }
-        return value == null ? 0 : value;
+        for (var i = 0; i < SLOTS.size(); i++) {
+            moveOldChoice(SLOTS[i]);
+            moveOldChoice(SLOTS[i] + "c");
+        }
+    }
+
+    function moveOldChoice(key) {
+        var value = Application.Storage.getValue(key);
+        if (value != null) {
+            Application.Properties.setValue(key, value as Number);
+            Application.Storage.deleteValue(key);
+        }
     }
 
     // Item colour 0 means "follow the theme"
@@ -141,7 +155,7 @@ class ChoiceDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item) {
-        Application.Storage.setValue(_key, item.getId() as Number);
+        Application.Properties.setValue(_key, item.getId() as Number);
         for (var i = 0; i < _items.size(); i++) {
             _items[i].setSubLabel(Config.name(_key));
         }

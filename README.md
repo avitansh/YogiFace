@@ -1,6 +1,6 @@
 # YogiFace
 
-A watch face for Garmin fēnix watches. Version 1.0.0.
+A watch face for Garmin fēnix watches. Version 1.1.0.
 
 Copyright © 2026 Aviamitech (aviamitech.com). All rights reserved.
 
@@ -20,19 +20,27 @@ The fēnix 6 Pro models use the watch's built-in fonts.
 - Today's day, date, month and year on a coloured band. When the second city is
   India, the Hindu lunar month and day replace the month and year
   (for example `MON 28, PAUSHA K6`)
-- Large time, with an outlined information spot to its left (altitude by default)
+- Large time, with an information spot to its left (second city time by default)
 - Forecast for the next 3 days: weather picture and high/low temperature
-- Up to 10 information spots, each with its own outline
+- Up to 10 information spots, each with its own outline. The one beside the time
+  has an arc on the screen edge instead: it fills with progress to a goal, battery
+  charge, or the second city's day from midnight to midnight
 
 Spots can show battery, steps, calories, heart rate, altitude, sunrise, sunset,
 temperature, wind speed, second city time, floors, distance, Body Battery or
-notifications. Battery is labelled with a battery picture and temperature with
-today's weather picture.
+notifications. Battery, sunrise, sunset and wind are labelled with a picture, and
+temperature with today's weather picture.
 
-## Settings on the watch
+## Settings
 
-Hold the middle-left button, choose **Watch Face**, highlight **YogiFace**,
-then open **Customize** or **Settings**.
+The same settings are on the phone and on the watch.
+
+- **Phone:** open YogiFace in the Connect IQ app and choose **Settings**. This
+  needs the store version, not one copied over USB.
+- **Watch:** hold the middle-left button, choose **Watch Face**, highlight
+  **YogiFace**, then open **Customize** or **Settings**.
+
+You can change:
 
 - Content and colour of each spot
 - Top, middle and bottom background colours
@@ -72,7 +80,8 @@ monkeydo bin/YogiFace.prg fenix8solar51mm
 | `source/YogiFaceView.mc` | Screen layout and drawing |
 | `source/Data.mc` | Values shown in the spots |
 | `source/Panchang.mc` | Hindu lunar date (North Indian month names, lunar day at local sunrise) |
-| `source/Settings.mc` | Choices, defaults and the settings menu |
+| `source/Settings.mc` | Choices and the watch settings menu |
+| `resources/settings` | Phone settings and defaults; keep in step with `Settings.mc` |
 | `manifest.xml` | App ID, supported watch and permissions |
 
 The developer key is private and is not part of this folder. Keep a backup:
@@ -83,12 +92,11 @@ updates to a published app must be signed with the same key.
 Raise `version` in `manifest.xml` for each release, then build the store package:
 
 ```
-monkeyc -e -r -f monkey.jungle -o bin/YogiFace-1.0.0.iq -y <developer_key.der> -w
+monkeyc -e -r -f monkey.jungle -o bin/YogiFace-1.1.0.iq -y <developer_key.der> -w
 ```
 
 Upload the `.iq` file at https://apps.garmin.com/en-US/developer/upload.
 
 - Keep the app ID in `manifest.xml` the same for every update.
-- Settings are on the watch only; there are none in the phone app.
 - Test on the watch for several days, including battery use.
 - Prepare a description and screenshots.

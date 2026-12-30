@@ -7,11 +7,20 @@ class YogiFaceApp extends Application.AppBase {
         AppBase.initialize();
     }
 
+    function onStart(state) {
+        Config.moveOldChoices();
+    }
+
+    // Called when settings are changed on the phone
+    function onSettingsChanged() {
+        WatchUi.requestUpdate();
+    }
+
     function getInitialView() {
         return [new YogiFaceView()];
     }
 
-    // On-watch menu, because phone settings are unavailable for USB-installed faces
+    // On-watch menu; phone settings are in resources/settings
     function getSettingsView() {
         return [buildSettingsMenu(), new SettingsDelegate()];
     }

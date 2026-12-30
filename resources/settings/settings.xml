@@ -1,0 +1,287 @@
+<settings>
+    <!-- List values are positions in the matching Config arrays in source/Settings.mc -->
+    <setting propertyKey="@Properties.city" title="@Strings.SecondCity">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.London</listEntry>
+            <listEntry value="1">@Strings.NewYork</listEntry>
+            <listEntry value="2">@Strings.India</listEntry>
+            <listEntry value="3">@Strings.Tokyo</listEntry>
+            <listEntry value="4">@Strings.Utc</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.secs" title="@Strings.Seconds">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.On</listEntry>
+            <listEntry value="1">@Strings.Off</listEntry>
+        </settingConfig>
+    </setting>
+
+    <group id="colours" title="@Strings.ColoursGroup" description="@Strings.ColoursAbout">
+        <setting propertyKey="@Properties.topBg" title="@Strings.TopBackground">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.LightBlue</listEntry><listEntry value="1">@Strings.LightYellow</listEntry>
+                <listEntry value="2">@Strings.LightGreen</listEntry><listEntry value="3">@Strings.LightPink</listEntry>
+                <listEntry value="4">@Strings.Lavender</listEntry><listEntry value="5">@Strings.White</listEntry>
+                <listEntry value="6">@Strings.SkyBlue</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.midBg" title="@Strings.MiddleBackground">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.LightBlue</listEntry><listEntry value="1">@Strings.LightYellow</listEntry>
+                <listEntry value="2">@Strings.LightGreen</listEntry><listEntry value="3">@Strings.LightPink</listEntry>
+                <listEntry value="4">@Strings.Lavender</listEntry><listEntry value="5">@Strings.White</listEntry>
+                <listEntry value="6">@Strings.SkyBlue</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.botBg" title="@Strings.BottomBackground">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.LightBlue</listEntry><listEntry value="1">@Strings.LightYellow</listEntry>
+                <listEntry value="2">@Strings.LightGreen</listEntry><listEntry value="3">@Strings.LightPink</listEntry>
+                <listEntry value="4">@Strings.Lavender</listEntry><listEntry value="5">@Strings.White</listEntry>
+                <listEntry value="6">@Strings.SkyBlue</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.color" title="@Strings.ThemeColour">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Blue</listEntry><listEntry value="1">@Strings.Black</listEntry>
+                <listEntry value="2">@Strings.Green</listEntry><listEntry value="3">@Strings.Red</listEntry>
+                <listEntry value="4">@Strings.Purple</listEntry><listEntry value="5">@Strings.Teal</listEntry>
+                <listEntry value="6">@Strings.Brown</listEntry><listEntry value="7">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.timeColor" title="@Strings.TimeColour">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.dateColor" title="@Strings.DateColour">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+
+    <group id="spots" title="@Strings.SpotsGroup" description="@Strings.SpotsAbout">
+        <setting propertyKey="@Properties.s0" title="@Strings.SpotTop">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s1" title="@Strings.SpotUpper1">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s2" title="@Strings.SpotUpper2">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s3" title="@Strings.SpotUpper3">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s8" title="@Strings.SpotUpper4">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s7" title="@Strings.SpotBesideTime">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s4" title="@Strings.SpotCircle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s5" title="@Strings.SpotLowerLeft">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s9" title="@Strings.SpotLowerRight">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s6" title="@Strings.SpotBottom">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.None</listEntry><listEntry value="1">@Strings.Battery</listEntry>
+                <listEntry value="2">@Strings.Steps</listEntry><listEntry value="3">@Strings.Calories</listEntry>
+                <listEntry value="4">@Strings.HeartRate</listEntry><listEntry value="5">@Strings.Altitude</listEntry>
+                <listEntry value="6">@Strings.Sunrise</listEntry><listEntry value="7">@Strings.Sunset</listEntry>
+                <listEntry value="8">@Strings.Temperature</listEntry><listEntry value="9">@Strings.CityTime</listEntry>
+                <listEntry value="10">@Strings.Floors</listEntry><listEntry value="11">@Strings.Distance</listEntry>
+                <listEntry value="12">@Strings.BodyBattery</listEntry><listEntry value="13">@Strings.Notifications</listEntry>
+                <listEntry value="14">@Strings.WindSpeed</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+
+    <group id="spotColours" title="@Strings.SpotColoursGroup" description="@Strings.SpotColoursAbout">
+        <setting propertyKey="@Properties.s0c" title="@Strings.SpotTop">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s1c" title="@Strings.SpotUpper1">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s2c" title="@Strings.SpotUpper2">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s3c" title="@Strings.SpotUpper3">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s8c" title="@Strings.SpotUpper4">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s7c" title="@Strings.SpotBesideTime">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s4c" title="@Strings.SpotCircle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s5c" title="@Strings.SpotLowerLeft">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s9c" title="@Strings.SpotLowerRight">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.s6c" title="@Strings.SpotBottom">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Theme</listEntry>
+                <listEntry value="1">@Strings.Blue</listEntry><listEntry value="2">@Strings.Black</listEntry>
+                <listEntry value="3">@Strings.Green</listEntry><listEntry value="4">@Strings.Red</listEntry>
+                <listEntry value="5">@Strings.Purple</listEntry><listEntry value="6">@Strings.Teal</listEntry>
+                <listEntry value="7">@Strings.Brown</listEntry><listEntry value="8">@Strings.Pink</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+</settings>

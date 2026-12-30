@@ -70,7 +70,7 @@ module Data {
         return result == null ? "--" : result.toString();
     }
 
-    // Fraction of goal for the ring; fields without a goal show a full ring
+    // Fraction of goal, or of the day for the second city; others show as full
     function progress(type) {
         var monitor = ActivityMonitor.getInfo();
         var done = null;
@@ -80,6 +80,10 @@ module Data {
         } else if (type == 2) {
             done = monitor.steps;
             goal = monitor.stepGoal;
+        } else if (type == 9) {
+            var info = cityInfo();
+            done = info.hour * 60 + info.min;
+            goal = 1440;
         } else if (type == 10) {
             done = monitor.floorsClimbed;
             goal = monitor.floorsClimbedGoal;
@@ -193,6 +197,12 @@ module Data {
     }
 
     function cityTime() {
+        var info = cityInfo();
+        var suffix = System.getDeviceSettings().is24Hour ? "" : (info.hour < 12 ? "AM" : "PM");
+        return clockText(info.hour, info.min) + suffix;
+    }
+
+    function cityInfo() {
         var city = Config.get("city");
         var now = Time.now();
         var offset = 0;
@@ -205,9 +215,7 @@ module Data {
         } else if (city == 3) {
             offset = 32400;
         }
-        var info = Gregorian.utcInfo(now.add(new Time.Duration(offset)), Time.FORMAT_SHORT);
-        var suffix = System.getDeviceSettings().is24Hour ? "" : (info.hour < 12 ? "AM" : "PM");
-        return clockText(info.hour, info.min) + suffix;
+        return Gregorian.utcInfo(now.add(new Time.Duration(offset)), Time.FORMAT_SHORT);
     }
 
     // Includes daylight saving for the location
